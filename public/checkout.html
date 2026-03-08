@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Checkout | Eco Academic Exchange</title>
+
+<!-- ICON LIBRARY -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* =========================
+PAGE BACKGROUND
+========================= */
+
+body{
+background:#f4fff8;
+font-family:Segoe UI, Arial;
+margin:0;
+}
+
+/* =========================
+TOP BANNER
+========================= */
+
+.top-banner{
+background:linear-gradient(135deg,#1b5e20,#2e7d32);
+color:white;
+text-align:center;
+padding:40px;
+font-size:20px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+nav{
+background:#010601;
+padding:14px 20px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:28px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+padding:8px 12px;
+border-radius:8px;
+display:flex;
+align-items:center;
+gap:6px;
+transition:.25s;
+}
+
+nav a:hover{
+background:#1b5e20;
+}
+
+/* =========================
+PAGE TITLE
+========================= */
+
+.page-title{
+text-align:center;
+margin-top:30px;
+color:#1b5e20;
+font-size:28px;
+}
+
+/* =========================
+CHECKOUT CARD
+========================= */
+
+.container{
+max-width:600px;
+margin:30px auto;
+background:white;
+padding:30px;
+border-radius:16px;
+box-shadow:0 8px 25px rgba(0,0,0,.1);
+border-top:6px solid #2e7d32;
+transition:.3s;
+}
+
+.container:hover{
+transform:translateY(-6px);
+box-shadow:0 14px 35px rgba(0,0,0,.18);
+}
+
+/* =========================
+FORM
+========================= */
+
+label{
+font-weight:600;
+color:#333;
+display:block;
+margin-top:12px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:6px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:14px;
+transition:.2s;
+}
+
+input:focus,select:focus{
+border-color:#2e7d32;
+outline:none;
+box-shadow:0 0 4px rgba(46,125,50,.3);
+}
+
+/* =========================
+BUTTON
+========================= */
+
+button{
+width:100%;
+padding:14px;
+margin-top:20px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+button:hover{
+background:#1b5e20;
+transform:translateY(-1px);
+box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+/* =========================
+SUCCESS BOX
+========================= */
+
+.success-box{
+text-align:center;
+}
+
+.download-btn{
+background:#2e7d32;
+}
+
+.back-btn{
+background:#555;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="top-banner">
+🌱 Eco Academic Exchange — Secure Checkout
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<a href="notifications.html">
+<i class="fa-solid fa-bell"></i> Notifications
+</a>
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i> Home
+</a>
+
+<a href="marketplace.html">
+<i class="fa-solid fa-store"></i> Marketplace
+</a>
+
+<a href="digital-share.html">
+<i class="fa-solid fa-share-nodes"></i> Digital Share
+</a>
+
+<a href="green-hub.html">
+<i class="fa-solid fa-leaf"></i> Green Hub
+</a>
+
+<a href="login.html">
+<i class="fa-solid fa-right-to-bracket"></i> Login/Register
+</a>
+
+</nav>
+
+
+<h2 class="page-title">
+<i class="fa-solid fa-credit-card"></i> Secure Checkout
+</h2>
+
+
+<div class="container">
+
+<label>Full Name</label>
+<input id="name" placeholder="Enter your full name">
+
+<label>Student Email</label>
+<input id="email" placeholder="example@college.edu">
+
+<label>Student ID</label>
+<input id="sid" placeholder="Your college ID">
+
+<label>Department</label>
+<input id="dept" placeholder="Computer Science / Mechanical / etc">
+
+<label>Payment Method</label>
+<select id="pay">
+<option>UPI</option>
+<option>Card</option>
+<option>Cash</option>
+</select>
+
+<button id="payBtn">
+Confirm Payment
+</button>
+
+</div>
+
+<script>
+
+/* Get item ID from URL */
+const qs = new URLSearchParams(location.search);
+const itemId = qs.get("id");
+
+/* Button click */
+document.getElementById("payBtn").onclick = async () => {
+
+const payment = document.getElementById("pay").value;
+
+/* UPI selected */
+if(payment === "UPI"){
+generateUPI();
+return;
+}
+
+/* Card selected */
+if(payment === "Card"){
+window.location.href = `card-payment.html?id=${itemId}`;
+return;
+}
+
+/* Cash selected */
+processPayment();
+
+};
+
+
+/* Generate UPI QR */
+function generateUPI(){
+
+const upi = "upi://pay?pa=yourupi@okaxis&pn=EcoExchange&cu=INR";
+
+const qr = `
+<div style="text-align:center;margin-top:20px">
+
+<h3>Scan to Pay</h3>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upi)}">
+
+<br><br>
+
+<button onclick="processPayment()">
+Payment Completed
+</button>
+
+</div>
+`;
+
+document.querySelector(".container").innerHTML += qr;
+
+}
+
+
+/* Payment processing */
+async function processPayment(){
+
+const name = document.getElementById("name").value;
+const email = document.getElementById("email").value;
+const sid = document.getElementById("sid").value;
+const dept = document.getElementById("dept").value;
+const payment = document.getElementById("pay").value;
+
+if(!name || !email || !sid){
+alert("Please fill all details ❌");
+return;
+}
+
+const data = {
+item_id:itemId,
+name:name,
+email:email,
+sid:sid,
+dept:dept,
+payment:payment
+};
+
+const res = await fetch("/api/checkout",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data),
+credentials:"include"
+});
+
+const result = await res.json();
+
+/* Payment success UI */
+
+if(result.success){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="success-box">
+
+<h2 style="color:#2e7d32;">Payment Successful ✔</h2>
+
+<p>Your purchase was completed successfully.</p>
+
+<br>
+
+<a href="${result.receipt}" download>
+<button class="download-btn">
+Download Receipt
+</button>
+</a>
+
+<button onclick="downloadResource()" style="
+background:#1976d2;
+margin-top:10px;
+">
+Download Resource
+</button>
+
+<button class="back-btn" onclick="goMarketplace()">
+Back to Marketplace
+</button>
+
+</div>
+
+`;
+
+}
+
+}
+
+
+/* Back button */
+
+function goMarketplace(){
+window.location.href="marketplace.html";
+}
+
+function downloadResource(){
+window.open(`/api/orders/${itemId}/download`);
+}
+
+</script>
+<script src="lang.js"></script>
+</body>
+</html>

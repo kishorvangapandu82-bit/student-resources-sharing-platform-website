@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eco Guides | Eco-Academic Exchange</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="nav.css">
+
+<!-- ICON LIBRARY -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+body{
+background:#f4fff8;
+font-family:Segoe UI, Arial;
+margin:0;
+}
+
+.hero{
+text-align:center;
+padding:40px;
+background:linear-gradient(135deg,#1b5e20,#2e7d32);
+color:white;
+}
+
+.guides{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+max-width:1100px;
+margin:auto;
+}
+
+.guide-card{
+background:white;
+padding:20px;
+border-radius:14px;
+box-shadow:0 6px 20px rgba(0,0,0,.1);
+transition:0.3s;
+}
+
+.guide-card:hover{
+transform:translateY(-6px);
+}
+
+.guide-card h3{
+color:#1b5e20;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+<h1 data-i18n="eco.guides.title">🌱 Eco Guides</h1>
+<p data-i18n="eco.guides.subtitle">Simple Sustainable Habits for Campus Life</p>
+</header>
+
+<nav>
+
+<a href="notifications.html">
+<i class="fa-solid fa-bell"></i>
+<span data-i18n="nav.notifications">Notifications</span>
+</a>
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span data-i18n="nav.home">Home</span>
+</a>
+
+<a href="marketplace.html">
+<i class="fa-solid fa-store"></i>
+<span data-i18n="nav.marketplace">Marketplace</span>
+</a>
+
+<a href="digital-share.html">
+<i class="fa-solid fa-share-nodes"></i>
+<span data-i18n="nav.digitalShare">Digital Share</span>
+</a>
+
+<a href="green-hub.html">
+<i class="fa-solid fa-leaf"></i>
+<span data-i18n="nav.greenHub">Green Hub</span>
+</a>
+
+<a href="green-events.html" class="active">
+<i class="fa-solid fa-calendar"></i>
+<span data-i18n="nav.greenEvents">Green Events</span>
+</a>
+
+</nav>
+
+<section class="guides">
+
+<div class="guide-card">
+<h3 data-i18n="eco.reducePlastic">♻ Reduce Plastic</h3>
+<p data-i18n="eco.reducePlastic.copy">Carry reusable water bottles and avoid single-use plastics.</p>
+</div>
+
+<div class="guide-card">
+<h3 data-i18n="eco.saveElectricity">💡 Save Electricity</h3>
+<p data-i18n="eco.saveElectricity.copy">Turn off lights and AC when leaving classrooms or hostels.</p>
+</div>
+
+<div class="guide-card">
+<h3 data-i18n="eco.transport">🚲 Green Transportation</h3>
+<p data-i18n="eco.transport.copy">Walk or cycle inside campus to reduce carbon footprint.</p>
+</div>
+
+<div class="guide-card">
+<h3 data-i18n="eco.digitalNotes">📚 Digital Notes</h3>
+<p data-i18n="eco.digitalNotes.copy">Use PDFs and digital notes instead of printing papers.</p>
+</div>
+
+<div class="guide-card">
+<h3 data-i18n="eco.plantTrees">🌳 Plant Trees</h3>
+<p data-i18n="eco.plantTrees.copy">Join campus plantation drives to improve greenery.</p>
+</div>
+
+<div class="guide-card">
+<h3 data-i18n="eco.waterRefill">🚰 Refill Water</h3>
+<p data-i18n="eco.waterRefill.copy">Use refill stations instead of plastic bottles.</p>
+</div>
+
+</section>
+
+<script src="lang.js"></script>
+</body>
+</html>

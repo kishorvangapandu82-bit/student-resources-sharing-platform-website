@@ -1,0 +1,111 @@
+clc;
+clear;
+
+%% =========================================================
+% GIVEN MATRICES
+% =========================================================
+
+% Stiffness Matrix K (N/m)
+K = [20 -10 0;
+    -10 30 -10;
+      0 -10 20];
+
+% Mass Matrix M (kg)
+M = [2 0 0;
+     0 3 0;
+     0 0 2];
+
+%% =========================================================
+% TASK 1: EIGENVALUE & EIGENVECTOR COMPUTATION
+% =========================================================
+
+disp('===== TASK 1: EIGENVALUE COMPUTATION =====')
+
+% Standard eigenvalue problem A = M^{-1} K
+A = inv(M) * K;
+
+% Eigenvalues of A
+lambda_standard = eig(A)
+
+% Generalized eigenvalue problem K v = λ M v
+[Vg, Dg] = eig(K, M);
+
+% Extract eigenvalues
+lambda_general = diag(Dg)
+
+% Natural frequencies (omega = sqrt(lambda))
+omega = sqrt(lambda_general)
+
+% Compare eigenvalues
+disp('Difference between eigenvalues:')
+disp(lambda_standard - lambda_general)
+
+%% =========================================================
+% TASK 2: CHARACTERISTIC POLYNOMIAL ANALYSIS
+% =========================================================
+
+disp('===== TASK 2: CHARACTERISTIC POLYNOMIAL =====')
+
+% Characteristic polynomial of A
+p = poly(A)
+
+% Roots of the polynomial
+roots_p = roots(p)
+
+
+
+
+% Trace of A (sum of eigenvalues)
+trace_A = trace(A)
+
+% Determinant of A (product of eigenvalues)
+det_A = det(A)
+
+% Verify relationships
+sum_eigenvalues = sum(lambda_standard)
+product_eigenvalues = prod(lambda_standard)
+
+%% =========================================================
+% TASK 3: EIGENVECTOR VISUALIZATION & VERIFICATION
+% =========================================================
+
+disp('===== TASK 3: EIGENVECTORS =====')
+
+% Eigenvectors from generalized problem
+V = Vg;
+
+% Normalize eigenvectors
+V_norm = V ./ vecnorm(V);
+
+% Verify orthogonality with respect to M
+orthogonality_check = V_norm' * M * V_norm
+
+% Visualization of mode shapes
+figure;
+
+for i = 1:3
+    subplot(3,1,i)
+    stem(V_norm(:,i), 'filled')
+    title(['Mode Shape ', num2str(i)])
+    xlabel('Degree of Freedom')
+    ylabel('Displacement')
+end
+
+%% =========================================================
+% TASK 4: STABILITY ANALYSIS
+% =========================================================
+
+disp('===== TASK 4: STABILITY ANALYSIS =====')
+
+B = [0.9 0.2;
+    -0.1 0.8];
+
+% Eigenvalues of B
+eig_B = eig(B)
+
+% Stability condition |lambda| < 1
+if all(abs(eig_B) < 1)
+    disp('System is Stable')
+else
+    disp('System is Unstable')
+end

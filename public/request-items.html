@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Request Books | Eco Academic Exchange</title>
+
+<link rel="stylesheet" href="nav.css">
+
+<style>
+
+body{
+background:#f4fff8;
+font-family:Arial;
+}
+
+.wrap{
+max-width:900px;
+margin:30px auto;
+}
+
+.chat-box{
+background:white;
+border-radius:14px;
+padding:16px;
+box-shadow:0 6px 18px rgba(0,0,0,.08);
+height:400px;
+overflow:auto;
+}
+
+.msg{
+background:#f1f1f1;
+padding:8px 12px;
+margin:8px 0;
+border-radius:10px;
+}
+
+.msg b{
+color:#2e7d32;
+}
+
+.msg-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.delete-btn{
+background:none;
+border:none;
+cursor:pointer;
+font-size:16px;
+color:#888;
+}
+
+.delete-btn:hover{
+color:red;
+}
+
+.input-row{
+display:flex;
+gap:10px;
+margin-top:12px;
+}
+
+.input-row input{
+flex:1;
+padding:10px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.input-row button{
+padding:10px 18px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.input-row button:hover{
+background:#1b5e20;
+}
+
+.home-btn{
+background:#2e7d32;
+color:white;
+padding:10px 20px;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+}
+
+.home-btn:hover{
+background:#1b5e20;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2 style="text-align:center;">📢 Request Books or Items</h2>
+
+<div class="wrap">
+
+<div id="chat" class="chat-box"></div>
+
+<div class="input-row">
+<input id="msg" placeholder="Ask for a book or item...">
+<button onclick="send()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+let currentUserId = null;
+
+/* Get current user */
+async function getUser(){
+
+try{
+
+const r = await fetch("/api/profile",{credentials:"include"});
+
+if(r.ok){
+const d = await r.json();
+currentUserId = d.user.id;
+}
+
+}catch(e){}
+
+}
+
+getUser();
+
+
+/* Load messages */
+async function load(){
+
+const r = await fetch("/api/request-items",{credentials:"include"});
+const data = await r.json();
+
+const box = document.getElementById("chat");
+box.innerHTML="";
+
+data.reverse().forEach(x=>{
+
+const div=document.createElement("div");
+div.className="msg";
+
+div.innerHTML = `
+<div class="msg-row">
+
+<span><b>${x.username}</b>: ${x.message}</span>
+
+${currentUserId == x.user_id ? `
+<button class="delete-btn" onclick="deleteReq(${x.id},${x.user_id})">
+🗑
+</button>
+` : ""}
+
+</div>
+`;
+
+box.appendChild(div);
+
+});
+
+}
+
+
+/* Send message */
+async function send(){
+
+const msg=document.getElementById("msg").value.trim();
+
+if(!msg) return;
+
+const r = await fetch("/api/request-items",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+credentials:"include",
+body:JSON.stringify({message:msg})
+});
+
+if(r.status === 401){
+alert("Please login first ❌");
+window.location.href="login.html";
+return;
+}
+
+document.getElementById("msg").value="";
+load();
+
+}
+
+
+/* Delete request */
+async function deleteReq(id,user){
+
+if(currentUserId !== user){
+alert("You can delete only your request ❌");
+return;
+}
+
+if(!confirm("Delete this request?")) return;
+
+await fetch(`/api/request-items/${id}`,{
+method:"DELETE",
+credentials:"include"
+});
+
+load();
+
+}
+
+
+load();
+setInterval(load,4000);
+
+</script>
+
+<div style="text-align:center; margin-top:25px;">
+<a href="index.html" class="home-btn">← Go to Home</a>
+</div>
+<script src="lang.js"></script>
+</body>
+</html>

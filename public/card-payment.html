@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Card Payment</title>
+
+<style>
+
+body{
+background:#f4fff8;
+font-family:Arial;
+margin:0;
+}
+
+.title{
+text-align:center;
+margin-top:40px;
+color:#1b5e20;
+}
+
+.card-box{
+max-width:500px;
+margin:30px auto;
+background:white;
+padding:30px;
+border-radius:14px;
+box-shadow:0 6px 18px rgba(0,0,0,.1);
+border-top:6px solid #2e7d32;
+transition:0.3s;
+}
+
+.card-box:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+
+label{
+display:block;
+margin-top:10px;
+font-weight:600;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:6px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.row{
+display:flex;
+gap:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2 class="title">Credit Card Payment</h2>
+
+<div class="card-box">
+
+<label>Card Number</label>
+<input id="card" placeholder="1234 5678 9012 3456">
+
+<div class="row">
+
+<div style="flex:1">
+<label>Expiry</label>
+<input id="exp" placeholder="MM/YY">
+</div>
+
+<div style="flex:1">
+<label>CVV</label>
+<input id="cvv" placeholder="123">
+</div>
+
+</div>
+
+<button id="payNow">
+Pay Now
+</button>
+
+</div>
+
+<script>
+
+const qs = new URLSearchParams(location.search);
+const itemId = qs.get("id");
+
+document.getElementById("payNow").onclick = async () => {
+
+alert("Payment Successful ✔");
+
+/* call checkout API */
+
+const data = {
+item_id:itemId,
+name:"Card User",
+email:"card@user.com",
+sid:"CARD123",
+dept:"N/A",
+payment:"Card"
+};
+
+const res = await fetch("/api/checkout",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data),
+credentials:"include"
+});
+
+const result = await res.json();
+
+if(result.receipt){
+window.open("/receipts/" + result.receipt);
+}
+
+};
+
+</script>
+<script src="lang.js"></script>
+</body>
+</html>

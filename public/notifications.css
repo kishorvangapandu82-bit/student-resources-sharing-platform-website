@@ -1,0 +1,241 @@
+/* ===============================
+RESET
+================================*/
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f7f6;
+color:#333;
+}
+
+/* ===============================
+TOP BANNER
+================================*/
+
+.top-banner{
+background:linear-gradient(135deg,#1b5e20,#2e7d32);
+color:white;
+text-align:center;
+padding:50px;
+font-weight:600;
+letter-spacing:.5px;
+font-size:20px;
+box-shadow:0 6px 16px rgba(0,0,0,.2);
+}
+
+/* ===============================
+NAVBAR
+================================*/
+/* ===============================
+NAVBAR
+================================*/
+
+nav{
+background:#010601;
+padding:14px 20px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+font-size:15px;
+display:flex;
+align-items:center;
+gap:20px;
+padding:8px 12px;
+border-radius:8px;
+transition:.25s;
+}
+
+nav a i{
+font-size:14px;
+}
+
+/* hover effect */
+
+nav a:hover{
+background:#1b5e20;
+}
+
+/* active page */
+
+nav a.active{
+background:#2e7d32;
+}
+nav a{
+display:flex;
+align-items:center;
+}
+
+/* profile menu */
+
+.profile-menu{
+margin-left:auto;
+position:relative;
+}
+
+.profile-btn{
+display:flex;
+align-items:center;
+gap:8px;
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.nav-photo{
+width:30px;
+height:30px;
+border-radius:50%;
+}
+
+/* ===============================
+PROFILE MENU
+================================*/
+
+.profile-menu{
+margin-left:auto;
+position:relative;
+}
+
+.profile-btn{
+display:flex;
+align-items:center;
+gap:8px;
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.nav-photo{
+width:30px;
+height:30px;
+border-radius:50%;
+}
+
+.profile-dropdown{
+position:absolute;
+right:0;
+top:45px;
+background:white;
+border-radius:8px;
+box-shadow:0 6px 18px rgba(0,0,0,.15);
+display:none;
+flex-direction:column;
+min-width:160px;
+overflow:hidden;
+}
+
+.profile-dropdown a{
+display:block;
+padding:12px 16px;
+text-decoration:none;
+color:#333;
+border-bottom:1px solid #eee;
+}
+
+.profile-dropdown a:last-child{
+border-bottom:none;
+}
+
+.profile-dropdown a:hover{
+background:#f4f4f4;
+}
+
+/* ===============================
+PAGE WRAPPER
+================================*/
+
+.wrap{
+max-width:900px;
+margin:40px auto;
+padding:0 16px;
+}
+
+.wrap h2{
+color:#1b5e20;
+margin-bottom:20px;
+}
+
+/* ===============================
+NOTIFICATION CARD
+================================*/
+
+.card{
+background:#ffffff;
+border-left:6px solid #2e7d32;
+border-radius:14px;
+padding:18px;
+margin:16px 0;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+transition:.25s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 28px rgba(0,0,0,.12);
+}
+
+.meta{
+font-size:14px;
+color:#666;
+margin-top:6px;
+}
+
+/* ===============================
+BUTTON
+================================*/
+
+.btn{
+margin-top:12px;
+background:#2e7d32;
+color:white;
+border:none;
+padding:9px 16px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+display:inline-flex;
+align-items:center;
+gap:6px;
+transition:.25s;
+}
+
+.btn:hover{
+background:#1b5e20;
+}
+
+/* ===============================
+RESPONSIVE
+================================*/
+
+@media(max-width:700px){
+
+nav{
+gap:14px;
+}
+
+nav a{
+font-size:14px;
+}
+
+.wrap{
+padding:0 10px;
+}
+
+}

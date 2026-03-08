@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eco-Academic Exchange - Campus Sharing Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="responsive-lite.css">
+<link rel="stylesheet" href="nav.css">
+
+<!-- FONT AWESOME ICONS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+.top-lang-box{
+  position:fixed;
+  top:14px;
+  right:18px;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(0,0,0,0.78);
+  padding:8px 12px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.18);
+}
+
+.lang-icon{
+  color:white;
+  font-size:14px;
+}
+
+#langSelect{
+  border:none;
+  outline:none;
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  background:white;
+  color:#1b5e20;
+  font-weight:600;
+}
+
+#langSelect:hover{
+  background:#f4fff8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="top-lang-box">
+  <span class="lang-icon">🌐</span>
+  <select id="langSelect">
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="te">తెలుగు</option>
+    <option value="hi">हिन्दी</option>
+    <option value="ta">தமிழ்</option>
+    <option value="ml">മലയാളം</option>
+    <option value="kn">ಕನ್ನಡ</option>
+  </select>
+</div>
+
+<header>
+  <div class="header-top">
+    <h1>
+      <i class="fa-solid fa-seedling"></i>
+      <span data-i18n="header.title">Eco-Academic Exchange</span>
+    </h1>
+  </div>
+
+  <p class="tagline" data-i18n="header.subtitle">
+    Reduce Burden • Minimize Waste • Share Knowledge
+  </p>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+
+  <a href="notifications.html" style="font-weight:bold;">
+    <i class="fa-solid fa-bell"></i>
+    <span data-i18n="nav.notifications">Notifications</span>
+  </a>
+
+  <a href="index.html">
+    <i class="fa-solid fa-house"></i>
+    <span data-i18n="nav.home">Home</span>
+  </a>
+
+  <a href="marketplace.html">
+    <i class="fa-solid fa-store"></i>
+    <span data-i18n="nav.marketplace">Marketplace</span>
+  </a>
+
+  <a href="digital-share.html">
+    <i class="fa-solid fa-share-nodes"></i>
+    <span data-i18n="nav.digitalShare">Digital Share</span>
+  </a>
+
+  <a href="green-hub.html">
+    <i class="fa-solid fa-leaf"></i>
+    <span data-i18n="nav.greenHub">Green Hub</span>
+  </a>
+
+  <!-- LOGIN LINK -->
+  <a id="navLoginLink" href="login.html">
+    <i class="fa-solid fa-right-to-bracket"></i>
+    <span data-i18n="nav.login">Login/Register</span>
+  </a>
+
+  <!-- PROFILE MENU -->
+  <div id="profileMenu" class="profile-menu" style="display:none;">
+
+    <button id="profileBtn" class="profile-btn">
+      <img id="navPhoto" src="default-user.png" class="nav-photo" alt="User">
+      <span id="navUserText">
+        <i class="fa-solid fa-user"></i>
+        <span data-i18n="nav.profile">Profile</span>
+      </span>
+    </button>
+
+    <div id="profileDropdown" class="profile-dropdown">
+      <a href="profile.html">
+        <i class="fa-solid fa-user"></i>
+        <span data-i18n="nav.myProfile">My Profile</span>
+      </a>
+
+      <a href="#" id="logoutLink">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span data-i18n="nav.logout">Logout</span>
+      </a>
+    </div>
+
+  </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+
+    <h2 data-i18n="hero.title">
+      Your Campus Hub for Sustainable Academics
+    </h2>
+
+    <p data-i18n="hero.copy">
+      Buy, sell and share academic resources within your campus community.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="marketplace.html" class="primary-btn">
+        <i class="fa-solid fa-store"></i>
+        <span data-i18n="hero.explore">Explore Marketplace</span>
+      </a>
+
+      <a href="login.html" class="secondary-btn">
+        <i class="fa-solid fa-user-plus"></i>
+        <span data-i18n="hero.join">Join Now</span>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- REQUEST ITEM BUTTON -->
+<div class="request-center">
+  <a href="request-items.html" class="request-main-btn">
+    <i class="fa-solid fa-bullhorn"></i>
+    <span data-i18n="request.mainBtn">Request a Book or Item</span>
+  </a>
+</div>
+
+<!-- SEARCH BAR -->
+<div class="search-container">
+  <form>
+    <input
+      type="text"
+      placeholder="Search by ISBN, Course Code, or Item Name..."
+      data-i18n="search.placeholder"
+      data-i18n-attr="placeholder"
+    >
+
+    <button type="submit">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span data-i18n="search.button">Search</span>
+    </button>
+  </form>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+
+  <h2 data-i18n="why.title">
+    Why Choose Eco-Academic Exchange?
+  </h2>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <h3>
+        <i class="fa-solid fa-money-bill-wave"></i>
+        <span data-i18n="feature.save">Save Money</span>
+      </h3>
+
+      <p data-i18n="feature.save.copy">
+        Purchase used textbooks and academic gear at affordable prices.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3>
+        <i class="fa-solid fa-recycle"></i>
+        <span data-i18n="feature.sustain">Promote Sustainability</span>
+      </h3>
+
+      <p data-i18n="feature.sustain.copy">
+        Reduce paper waste and extend the life of valuable academic materials.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3>
+        <i class="fa-solid fa-handshake"></i>
+        <span data-i18n="feature.collab">Campus Collaboration</span>
+      </h3>
+
+      <p data-i18n="feature.collab.copy">
+        Share notes, guides, and resources securely within your institution.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEATURED LISTING -->
+<section class="featured">
+  <div class="featured-card">
+
+    <h3>
+      <i class="fa-solid fa-book"></i>
+      <span data-i18n="featured.title">Featured Listing</span>
+    </h3>
+
+    <p>
+      <strong data-i18n="featured.item">Organic Chemistry Textbook</strong>
+    </p>
+
+    <p data-i18n="featured.save">Save 75% on this required text!</p>
+
+    <p data-i18n="featured.rating">Seller Rating: ⭐⭐⭐⭐⭐</p>
+
+    <a href="marketplace.html" class="primary-btn">
+      <i class="fa-solid fa-eye"></i>
+      <span data-i18n="featured.view">View Details</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+
+  <h2 data-i18n="cta.title">
+    Join the Exchange Today!
+  </h2>
+
+  <p data-i18n="cta.copy">
+    Secure registration requires a valid <strong>@college.edu</strong> email.
+  </p>
+
+  <a href="login.html" class="primary-btn">
+    <i class="fa-solid fa-right-to-bracket"></i>
+    <span data-i18n="cta.login">Login / Register</span>
+  </a>
+
+</section>
+
+<footer>
+  <p data-i18n="footer.copy">
+    &copy; 2025 Eco-Academic Exchange Project | Built for a Sustainable Future
+  </p>
+</footer>
+
+<script src="lang.js"></script>
+<script src="auth-ui.js"></script>
+
+</body>
+</html>

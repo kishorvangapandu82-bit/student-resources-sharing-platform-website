@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Green Campus Map | Eco Academic Exchange</title>
+
+<!-- FONT AWESOME ICONS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- LEAFLET MAP CSS -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+
+/* =========================
+PAGE STYLE
+========================= */
+
+body{
+margin:0;
+font-family:Segoe UI, Arial, Helvetica, sans-serif;
+background:#f4fff8;
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(135deg,#1b5e20,#2e7d32);
+color:white;
+text-align:center;
+padding:35px;
+}
+
+.header h2{
+margin:0;
+font-size:28px;
+}
+
+.header p{
+margin-top:6px;
+opacity:.9;
+}
+
+/* NAVBAR */
+
+nav{
+background:#010601;
+padding:12px;
+display:flex;
+justify-content:center;
+gap:30px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+display:flex;
+align-items:center;
+gap:6px;
+padding:6px 10px;
+border-radius:6px;
+transition:.25s;
+}
+
+nav a:hover{
+background:#1b5e20;
+}
+
+/* MAP */
+
+#map{
+height:520px;
+width:90%;
+margin:40px auto;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+/* FOOTER */
+
+footer{
+background:#1b5e20;
+color:white;
+text-align:center;
+padding:14px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h2>
+<i class="fa-solid fa-tree"></i>
+Green Campus Map
+</h2>
+
+<p>Find recycling bins, book exchange spots and eco locations on campus</p>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+ <a href="notifications.html">
+<i class="fa-solid fa-bell"></i>
+<span data-i18n="nav.notifications">Notifications</span>
+</a>   
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i> Home
+</a>
+
+<a href="marketplace.html">
+<i class="fa-solid fa-store"></i> Marketplace
+</a>
+
+<a href="digital-share.html">
+<i class="fa-solid fa-share-nodes"></i> Digital Share
+</a>
+
+<a href="green-hub.html">
+<i class="fa-solid fa-leaf"></i> Green Hub
+</a>
+
+<a href="eco-guides.html" class="active">
+<i class="fa-solid fa-book"></i>
+<span data-i18n="nav.ecoGuides"> Green Campus Map</span>
+</a>
+
+</nav>
+
+
+<!-- MAP CONTAINER -->
+
+<div id="map"></div>
+
+
+<!-- LEAFLET SCRIPT -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+/* =========================
+MAP INITIALIZATION
+========================= */
+
+const map = L.map('map').setView([12.9141,80.2260],17);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19
+}).addTo(map);
+
+
+/* =========================
+CUSTOM ICONS
+========================= */
+
+const recycleIcon = L.icon({
+iconUrl:"https://cdn-icons-png.flaticon.com/512/565/565547.png",
+iconSize:[32,32]
+});
+
+const bookIcon = L.icon({
+iconUrl:"https://cdn-icons-png.flaticon.com/512/29/29302.png",
+iconSize:[32,32]
+});
+
+const ewasteIcon = L.icon({
+iconUrl:"https://cdn-icons-png.flaticon.com/512/3659/3659898.png",
+iconSize:[32,32]
+});
+
+const waterIcon = L.icon({
+iconUrl:"https://cdn-icons-png.flaticon.com/512/728/728093.png",
+iconSize:[32,32]
+});
+
+const campusIcon = L.icon({
+iconUrl:"https://cdn-icons-png.flaticon.com/512/684/684908.png",
+iconSize:[32,32]
+});
+
+
+/* =========================
+MAP MARKERS
+========================= */
+
+/* Campus center */
+
+L.marker([12.9141,80.2260],{icon:campusIcon})
+.addTo(map)
+.bindPopup("🌳 Amrita Chennai Campus");
+
+
+/* Recycling bin */
+
+L.marker([12.9144,80.2265],{icon:recycleIcon})
+.addTo(map)
+.bindPopup("♻ Recycling Bin — Library");
+
+
+/* Book exchange */
+
+L.marker([12.9138,80.2259],{icon:bookIcon})
+.addTo(map)
+.bindPopup("📚 Book Exchange Shelf — Student Center");
+
+
+/* E-waste */
+
+L.marker([12.9147,80.2262],{icon:ewasteIcon})
+.addTo(map)
+.bindPopup("💻 E-Waste Collection — Lab Block");
+
+
+/* Water refill */
+
+L.marker([12.9136,80.2268],{icon:waterIcon})
+.addTo(map)
+.bindPopup("🚰 Water Refill Station");
+
+
+</script>
+
+
+<footer>
+
+<p>
+© 2025 Eco Academic Exchange | Green Campus Initiative
+</p>
+
+</footer>
+<script src="lang.js"></script>
+
+</body>
+</html>

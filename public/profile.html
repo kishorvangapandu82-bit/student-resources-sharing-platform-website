@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile | Eco Academic Exchange</title>
+
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="responsive-lite.css">
+
+<!-- FONT AWESOME ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* ================= HEADER ================= */
+
+.profile-header{
+background:linear-gradient(135deg,#1b5e20,#2e7d32);
+color:white;
+text-align:center;
+padding:32px 12px;
+box-shadow:0 6px 20px rgba(0,0,0,.2);
+}
+
+.profile-header h1{
+margin:0;
+font-size:32px;
+}
+
+.profile-header p{
+margin-top:8px;
+font-size:14px;
+opacity:.9;
+}
+
+/* ================= BODY ================= */
+
+body{
+margin:0;
+font-family:Segoe UI, Arial;
+background:linear-gradient(135deg,#e6f2ea,#ffffff);
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:80px;
+padding:14px 20px;
+background:#000;
+flex-wrap:wrap;
+box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:700;
+padding:8px 16px;
+border-radius:10px;
+transition:.25s;
+}
+
+nav a i{
+margin-right:6px;
+}
+
+nav a:hover{
+background:#1b5e20;
+transform:translateY(-2px);
+}
+
+#navUserText{
+background:#1b5e20;
+padding:6px 14px;
+border-radius:999px;
+font-weight:800;
+}
+
+/* ================= CARD ================= */
+
+.wrap{
+max-width:780px;
+margin:40px auto;
+padding:0 14px;
+}
+
+.card{
+background:white;
+border-radius:22px;
+box-shadow:0 18px 50px rgba(0,0,0,.12);
+padding:32px;
+border:1px solid #e2f1e7;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 26px 60px rgba(0,0,0,.15);
+}
+
+.card h2{
+margin:0 0 20px;
+text-align:center;
+color:#1b5e20;
+font-size:26px;
+}
+
+/* ================= ROW ================= */
+
+.row{
+display:grid;
+grid-template-columns:150px 1fr;
+gap:14px;
+margin:15px 0;
+align-items:center;
+}
+
+.row div:first-child{
+font-weight:800;
+color:#1b5e20;
+}
+
+/* ================= INPUT ================= */
+
+input{
+width:100%;
+padding:12px;
+border-radius:14px;
+border:1px solid #b7d7c2;
+font-size:14px;
+transition:.2s;
+}
+
+input:focus{
+outline:none;
+border-color:#1b5e20;
+box-shadow:0 0 0 4px rgba(27,94,32,.12);
+}
+
+input[disabled]{
+background:#f1f6f3;
+}
+
+/* ================= PHOTO ================= */
+
+.photo{
+width:115px;
+height:115px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #1b5e20;
+box-shadow:0 14px 35px rgba(27,94,32,.25);
+transition:.3s;
+}
+
+.photo:hover{
+transform:scale(1.05);
+}
+
+/* ================= BUTTONS ================= */
+
+.actions{
+display:flex;
+gap:14px;
+justify-content:center;
+margin-top:22px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:12px 24px;
+border:none;
+border-radius:999px;
+cursor:pointer;
+font-weight:900;
+letter-spacing:.3px;
+transition:.2s;
+}
+
+.btn i{
+margin-right:6px;
+}
+
+#saveBtn{
+background:#1b5e20;
+color:white;
+box-shadow:0 10px 24px rgba(27,94,32,.35);
+}
+
+#saveBtn:hover{
+background:#2e7d32;
+transform:translateY(-2px);
+}
+
+.btn.secondary{
+background:#333;
+color:white;
+}
+
+.btn.secondary:hover{
+background:#000;
+transform:translateY(-2px);
+}
+
+/* ================= MESSAGE ================= */
+
+.msg{
+margin-top:18px;
+text-align:center;
+font-weight:700;
+color:#1b5e20;
+padding:12px;
+border-radius:12px;
+background:#e6f2ea;
+border:1px solid #cde6d4;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:640px){
+
+.row{
+grid-template-columns:1fr;
+}
+
+nav{
+gap:18px;
+justify-content:flex-start;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="profile-header">
+<h1>
+<i class="fa-solid fa-user"></i>
+<span data-i18n="profile.title">My Profile</span>
+</h1>
+<p data-i18n="profile.subtitle">Manage your personal information and profile photo</p>
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span data-i18n="nav.home">Home</span>
+</a>
+
+<a href="marketplace.html">
+<i class="fa-solid fa-store"></i>
+<span data-i18n="nav.marketplace">Marketplace</span>
+</a>
+
+<a href="digital-share.html">
+<i class="fa-solid fa-share-nodes"></i>
+<span data-i18n="nav.digitalShare">Digital Share</span>
+</a>
+
+<a href="green-hub.html">
+<i class="fa-solid fa-leaf"></i>
+<span data-i18n="nav.greenHub">Green Hub</span>
+</a>
+
+<a id="navProfileLink" href="profile.html" style="display:none;">
+<i class="fa-solid fa-user"></i>
+<span data-i18n="nav.profile">Profile</span>
+</a>
+
+<a id="navLogoutLink" href="#" style="display:none;">
+<i class="fa-solid fa-right-from-bracket"></i>
+<span data-i18n="nav.logout">Logout</span>
+</a>
+
+<a id="navLoginLink" href="login.html">
+<i class="fa-solid fa-right-to-bracket"></i>
+<span data-i18n="nav.login">Login/Register</span>
+</a>
+
+<span id="navUserText"></span>
+
+</nav>
+
+<!-- PROFILE CARD -->
+
+<div class="wrap">
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-id-card"></i>
+<span data-i18n="profile.title">My Profile</span>
+</h2>
+
+<div class="row">
+
+<div>
+<i class="fa-solid fa-image"></i>
+<span data-i18n="profile.photo">Photo</span>
+</div>
+
+<div>
+
+<img id="photoPreview" class="photo" src="default-user.png">
+
+<div style="margin-top:10px;">
+<input type="file" id="photo" accept="image/*">
+</div>
+
+</div>
+
+</div>
+
+<div class="row">
+<div>
+<i class="fa-solid fa-user"></i>
+<span data-i18n="profile.firstName">First Name</span>
+</div>
+<div><input id="first_name" type="text"></div>
+</div>
+
+<div class="row">
+<div>
+<i class="fa-solid fa-user"></i>
+<span data-i18n="profile.lastName">Last Name</span>
+</div>
+<div><input id="last_name" type="text"></div>
+</div>
+
+<div class="row">
+<div>
+<i class="fa-solid fa-envelope"></i>
+<span data-i18n="profile.email">Email</span>
+</div>
+<div><input id="email" type="email" disabled></div>
+</div>
+
+<div class="actions">
+
+<button id="saveBtn" class="btn">
+<i class="fa-solid fa-floppy-disk"></i>
+<span data-i18n="profile.save">Save Profile</span>
+</button>
+
+<button id="logoutBtn" class="btn secondary">
+<i class="fa-solid fa-right-from-bracket"></i>
+<span data-i18n="profile.logout">Logout</span>
+</button>
+
+</div>
+
+<div id="msg" class="msg"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOAD PROFILE */
+
+async function loadProfile(){
+
+const res=await fetch("/api/profile");
+
+if(!res.ok){
+alert("Please login first ❌");
+window.location.href="/login.html";
+return;
+}
+
+const data=await res.json();
+const u=data.user;
+
+document.getElementById("first_name").value=u.first_name||"";
+document.getElementById("last_name").value=u.last_name||"";
+document.getElementById("email").value=u.email||"";
+
+const img=document.getElementById("photoPreview");
+
+if(u.photo) img.src=`/uploads/${u.photo}`;
+else img.src="default-user.png";
+
+}
+
+/* PHOTO PREVIEW */
+
+document.getElementById("photo").addEventListener("change",(e)=>{
+
+const file=e.target.files[0];
+if(!file) return;
+
+const img=document.getElementById("photoPreview");
+img.src=URL.createObjectURL(file);
+
+});
+
+/* SAVE PROFILE */
+
+document.getElementById("saveBtn").addEventListener("click",async()=>{
+
+const fd=new FormData();
+
+fd.append("first_name",
+document.getElementById("first_name").value.trim()
+);
+
+fd.append("last_name",
+document.getElementById("last_name").value.trim()
+);
+
+const photoFile=document.getElementById("photo").files[0];
+if(photoFile) fd.append("photo",photoFile);
+
+const res=await fetch("/api/profile/update",{
+method:"POST",
+body:fd
+});
+
+const text=await res.text();
+document.getElementById("msg").textContent=text;
+
+if(res.ok) await loadProfile();
+
+});
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+
+await fetch("/api/logout",{method:"POST"});
+window.location.href="/login.html";
+
+});
+
+loadProfile();
+
+</script>
+
+<script src="auth-ui.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>List Your Item - Eco Academic Exchange</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="listing.css">
+<link rel="stylesheet" href="responsive-lite.css">
+<link rel="stylesheet" href="nav.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<header class="hero-header">
+<h1>
+  <i class="fa-solid fa-box-open"></i>
+  <span data-i18n="listing.header">List Your Item</span>
+</h1>
+<p data-i18n="listing.subtitle">Turn unused resources into value</p>
+</header>
+
+<nav>
+
+<a href="notifications.html">
+<i class="fa-solid fa-bell"></i>
+<span data-i18n="nav.notifications">Notifications</span>
+</a>
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span data-i18n="nav.home">Home</span>
+</a>
+
+<a href="marketplace.html">
+<i class="fa-solid fa-store"></i>
+<span data-i18n="nav.marketplace">Marketplace</span>
+</a>
+
+<a href="digital-share.html">
+<i class="fa-solid fa-share-nodes"></i>
+<span data-i18n="nav.digitalShare">Digital Share</span>
+</a>
+
+<a href="green-hub.html">
+<i class="fa-solid fa-leaf"></i>
+<span data-i18n="nav.greenHub">Green Hub</span>
+</a>
+
+<a id="navLoginLink" href="login.html">
+<i class="fa-solid fa-right-to-bracket"></i>
+<span data-i18n="nav.login">Login/Register</span>
+</a>
+
+<div id="profileMenu" class="profile-menu" style="display:none;">
+
+<button id="profileBtn" class="profile-btn">
+<img id="navPhoto" src="default-user.png" class="nav-photo">
+<span id="navUserText" data-i18n="nav.profile">Profile</span>
+</button>
+
+<div id="profileDropdown" class="profile-dropdown">
+<a href="profile.html" data-i18n="nav.myProfile">My Profile</a>
+<a href="#" id="logoutLink" data-i18n="nav.logout">Logout</a>
+</div>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<div class="form-card">
+
+<h2>
+  <i class="fa-solid fa-pen-to-square"></i>
+  <span data-i18n="listing.itemDetails">Item Details</span>
+</h2>
+
+<form id="listingForm">
+
+<label data-i18n="listing.titleLabel">Item Title</label>
+<input type="text" id="title" required>
+
+<label data-i18n="listing.isbnLabel">ISBN (For Books Only)</label>
+<input
+  type="text"
+  id="isbn"
+  placeholder="10 or 13 digits"
+  data-i18n="listing.isbnPlaceholder"
+  data-i18n-attr="placeholder"
+>
+
+<label data-i18n="listing.categoryLabel">Category</label>
+<select id="category" required>
+<option value="" data-i18n="listing.selectCategory">Select Category</option>
+<option data-i18n="listing.category.textbook">Textbook</option>
+<option data-i18n="listing.category.labGear">Lab Gear</option>
+<option data-i18n="listing.category.dormEssentials">Dorm Essentials</option>
+<option data-i18n="listing.category.electronics">Electronics</option>
+<option data-i18n="listing.category.notes">Notes</option>
+<option data-i18n="listing.category.labEquipment">Lab Equipment</option>
+<option data-i18n="listing.category.calculators">Calculators</option>
+<option data-i18n="listing.category.projectKits">Project Kits</option>
+<option data-i18n="listing.category.stationery">Stationery</option>
+<option data-i18n="listing.category.questionPapers">Question Papers</option>
+<option data-i18n="listing.category.engineeringTools">Engineering Tools</option>
+<option data-i18n="listing.category.scientificInstruments">Scientific Instruments</option>
+</select>
+
+<label data-i18n="listing.conditionLabel">Condition</label>
+<select id="condition" required>
+<option value="" data-i18n="listing.selectCondition">Select Condition</option>
+<option data-i18n="listing.condition.new">New</option>
+<option data-i18n="listing.condition.excellent">Excellent</option>
+<option data-i18n="listing.condition.good">Good</option>
+<option data-i18n="listing.condition.fair">Fair</option>
+</select>
+
+<label data-i18n="listing.descriptionLabel">Description</label>
+<textarea id="description" rows="4" required></textarea>
+
+<label data-i18n="listing.transactionLabel">Transaction Type</label>
+<select id="transactionType" onchange="checkTransaction()" required>
+<option value="sell" data-i18n="listing.sell">Sell</option>
+<option value="rent" data-i18n="listing.rent">Rent</option>
+<option value="free" data-i18n="listing.free">Give Away (Free)</option>
+</select>
+
+<label data-i18n="listing.priceLabel">Price (₹ INR)</label>
+
+<div class="price-row">
+<span>₹</span>
+<input type="number" id="price" min="0" step="0.01" required>
+</div>
+
+<label data-i18n="listing.uploadImages">Upload Product Images (Max 3)</label>
+<input type="file" id="images" accept="image/*" multiple required>
+
+<div class="preview-container" id="preview"></div>
+
+<button type="submit" class="submit-btn">
+<i class="fa-solid fa-upload"></i>
+<span data-i18n="listing.submit">Submit Listing</span>
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+<p data-i18n="footer.copy">&copy; 2025 Eco-Academic Exchange Project</p>
+</footer>
+
+<script src="auth-ui.js"></script>
+
+<script>
+
+async function ensureLoggedIn(){
+try{
+const res = await fetch("/api/profile",{credentials:"include"});
+return res.ok;
+}catch(e){
+return false;
+}
+}
+
+function checkTransaction(){
+const type=document.getElementById("transactionType").value;
+const priceField=document.getElementById("price");
+
+if(type==="free"){
+priceField.value=0;
+priceField.disabled=true;
+}else{
+priceField.disabled=false;
+}
+}
+
+document.getElementById("images").addEventListener("change",function(event){
+
+const preview=document.getElementById("preview");
+preview.innerHTML="";
+
+const files=event.target.files;
+
+if(files.length>3){
+alert("Maximum 3 images allowed.");
+event.target.value="";
+return;
+}
+
+for(let i=0;i<files.length;i++){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+const img=document.createElement("img");
+img.src=e.target.result;
+
+preview.appendChild(img);
+
+}
+
+reader.readAsDataURL(files[i]);
+
+}
+
+});
+
+document.getElementById("listingForm").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const loggedIn=await ensureLoggedIn();
+
+if(!loggedIn){
+alert("Please login first ❌");
+window.location.href="login.html";
+return;
+}
+
+const title=document.getElementById("title").value.trim();
+const isbn=document.getElementById("isbn").value.trim();
+const category=document.getElementById("category").value;
+const condition=document.getElementById("condition").value;
+const description=document.getElementById("description").value.trim();
+const transactionType=document.getElementById("transactionType").value;
+const price=document.getElementById("price").value;
+
+const files=document.getElementById("images").files;
+
+if(files.length===0){
+alert("Please upload at least 1 image ❌");
+return;
+}
+
+if(files.length>3){
+alert("Maximum 3 images allowed ❌");
+return;
+}
+
+const fd=new FormData();
+
+fd.append("title",title);
+fd.append("isbn",isbn);
+fd.append("category",category);
+fd.append("condition",condition);
+fd.append("description",description);
+fd.append("transactionType",transactionType);
+fd.append("price",price);
+
+for(let i=0;i<files.length;i++){
+fd.append("images",files[i]);
+}
+
+const res=await fetch("/api/marketplace/items",{
+method:"POST",
+body:fd,
+credentials:"include"
+});
+
+const msg=await res.text();
+alert(msg);
+
+if(res.ok){
+window.location.href="marketplace.html";
+}
+
+});
+
+</script>
+<script src="lang.js"></script>
+</body>
+</html>

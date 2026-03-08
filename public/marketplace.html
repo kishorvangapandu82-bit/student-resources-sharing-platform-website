@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Campus Marketplace | Eco-Academic Exchange</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="marketplace.css">
+<link rel="stylesheet" href="responsive-lite.css">
+<link rel="stylesheet" href="nav.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<header class="hero-header">
+<h1>
+  <i class="fa-solid fa-store"></i>
+  <span data-i18n="market.title">Campus Marketplace</span>
+</h1>
+<p data-i18n="market.subtitle">Your hub for used textbooks, gear, and dorm essentials.</p>
+</header>
+
+<nav>
+
+<a href="notifications.html">
+<i class="fa-solid fa-bell"></i>
+<span data-i18n="nav.notifications">Notifications</span>
+</a>
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span data-i18n="nav.home">Home</span>
+</a>
+
+<a href="marketplace.html" class="active">
+<i class="fa-solid fa-store"></i>
+<span data-i18n="nav.marketplace">Marketplace</span>
+</a>
+
+<a href="digital-share.html">
+<i class="fa-solid fa-share-nodes"></i>
+<span data-i18n="nav.digitalShare">Digital Share</span>
+</a>
+
+<a href="green-hub.html">
+<i class="fa-solid fa-leaf"></i>
+<span data-i18n="nav.greenHub">Green Hub</span>
+</a>
+
+<a id="navLoginLink" href="login.html">
+<i class="fa-solid fa-right-to-bracket"></i>
+<span data-i18n="nav.login">Login/Register</span>
+</a>
+
+<div id="profileMenu" class="profile-menu" style="display:none;">
+<button id="profileBtn" class="profile-btn">
+<img id="navPhoto" src="default-user.png" class="nav-photo">
+<span id="navUserText" data-i18n="nav.profile">Profile</span>
+</button>
+
+<div id="profileDropdown" class="profile-dropdown">
+<a href="profile.html" data-i18n="nav.myProfile">My Profile</a>
+<a href="#" id="logoutLink" data-i18n="nav.logout">Logout</a>
+</div>
+</div>
+
+</nav>
+
+<!-- SEARCH BAR -->
+
+<div class="search-container">
+
+<form onsubmit="event.preventDefault(); applySearch();">
+
+<input id="searchInput"
+type="text"
+placeholder="Search by ISBN, Course Code, or Item Name..."
+data-i18n="search.placeholder"
+data-i18n-attr="placeholder">
+
+<button type="submit">
+<i class="fa-solid fa-search"></i>
+<span data-i18n="search.button">Search</span>
+</button>
+
+</form>
+
+</div>
+
+
+<div class="container">
+
+<!-- FILTER SIDEBAR -->
+
+<aside class="filter-sidebar">
+
+<h3>
+  <i class="fa-solid fa-filter"></i>
+  <span data-i18n="market.filter">Filter Listings</span>
+</h3>
+
+<label data-i18n="market.transaction">Transaction Type</label>
+<select id="transaction">
+<option value="">All</option>
+<option value="sell" data-i18n="listing.sell">Sell</option>
+<option value="rent" data-i18n="listing.rent">Rent</option>
+<option value="free" data-i18n="listing.free">Free (Giveaway)</option>
+</select>
+
+<label data-i18n="market.category">Category</label>
+<select id="category">
+<option value="">All</option>
+<option value="Textbook" data-i18n="listing.category.textbook">Textbook</option>
+<option value="Lab Gear" data-i18n="listing.category.labGear">Lab Gear</option>
+<option value="Dorm Essentials" data-i18n="listing.category.dormEssentials">Dorm Essentials</option>
+<option value="Electronics" data-i18n="listing.category.electronics">Electronics</option>
+<option value="Notes" data-i18n="listing.category.notes">Notes / Study Materials</option>
+<option value="Lab Equipment" data-i18n="listing.category.labEquipment">Lab Equipment</option>
+<option value="Calculators" data-i18n="listing.category.calculators">Calculators</option>
+<option value="Project Kits" data-i18n="listing.category.projectKits">Project Kits</option>
+<option value="Stationery" data-i18n="listing.category.stationery">Stationery</option>
+<option value="Question Papers" data-i18n="listing.category.questionPapers">Previous Question Papers</option>
+<option value="Engineering Tools" data-i18n="listing.category.engineeringTools">Engineering Tools</option>
+<option value="Scientific Instruments" data-i18n="listing.category.scientificInstruments">Scientific Instruments</option>
+</select>
+
+<label data-i18n="market.condition">Condition</label>
+<select id="condition">
+<option value="">All</option>
+<option value="New" data-i18n="listing.condition.new">New</option>
+<option value="Excellent" data-i18n="listing.condition.excellent">Excellent</option>
+<option value="Good" data-i18n="listing.condition.good">Good</option>
+<option value="Fair" data-i18n="listing.condition.fair">Fair</option>
+</select>
+
+<button class="filter-btn" onclick="applyFilters()" data-i18n="market.apply">
+Apply Filters
+</button>
+
+<a href="listing-form.html" class="list-btn" data-i18n="market.listItem">
++ List Your Item
+</a>
+
+</aside>
+
+
+<!-- MARKET LISTINGS -->
+
+<main class="listing-grid" id="marketGrid"></main>
+
+</div>
+
+
+<footer>
+<p data-i18n="footer.copy">© 2025 Eco-Academic Exchange Project.</p>
+</footer>
+
+<script src="auth-ui.js"></script>
+
+<!-- YOUR ORIGINAL JS (UNCHANGED) -->
+
+<script>
+
+/* SAME JS YOU PROVIDED — NOT MODIFIED */
+
+let allItems = [];
+let currentUserId = null;
+
+async function apiFetch(url, options = {}) {
+return fetch(url, { credentials: "include", ...options });
+}
+
+async function loadCurrentUser() {
+try {
+const res = await apiFetch("/api/profile");
+if (!res.ok) return;
+const data = await res.json();
+currentUserId = data.user?.id || null;
+} catch (e) {}
+}
+
+async function loadMarketplaceItems() {
+
+const grid = document.getElementById("marketGrid");
+
+try{
+
+const res = await apiFetch("/api/marketplace/items");
+
+if(!res.ok){
+grid.innerHTML="<p>Could not load listings.</p>";
+return;
+}
+
+allItems = await res.json();
+
+renderItems(allItems);
+
+}catch(err){
+
+grid.innerHTML="<p>Server error while loading listings.</p>";
+
+}
+
+}
+
+function renderItems(items){
+
+const grid = document.getElementById("marketGrid");
+
+grid.innerHTML="";
+
+if(!items || items.length===0){
+grid.innerHTML="<p>No listings available yet.</p>";
+return;
+}
+
+items.forEach(item=>{
+
+const img = item.image1 ? `/uploads/${item.image1}` : "https://via.placeholder.com/500x250";
+
+const isFree = item.transaction_type === "free";
+const priceNum = isFree ? 0 : Number(item.price || 0);
+const priceText = isFree ? "FREE" : `₹${priceNum.toFixed(2)}`;
+
+const isOwner = currentUserId && Number(item.created_by) === Number(currentUserId);
+
+const card = document.createElement("div");
+card.className="card";
+card.innerHTML = `
+<div class="card-image">
+
+<img src="${img}" alt="${item.title || "Item"}">
+
+<span class="price-badge">${priceText}</span>
+
+</div>
+
+<div class="card-content">
+
+<h3>${item.title || "Untitled"}</h3>
+
+<p class="condition">
+Condition: ${item.item_condition || "-"}
+</p>
+
+<div class="card-buttons">
+
+<button class="details-btn" onclick="goDetails(${item.id})">
+<i class="fa-solid fa-eye"></i> View
+</button>
+
+${isOwner ? `
+<button class="delete-btn" onclick="deleteItem(${item.id})">
+<i class="fa-solid fa-trash"></i> Delete
+</button>` : ``}
+
+</div>
+
+</div>
+`;
+
+grid.appendChild(card);
+
+});
+
+}
+
+function goDetails(id){
+window.location.href=`view-item.html?id=${id}`;
+}
+
+async function deleteItem(id){
+
+const resProfile = await apiFetch("/api/profile");
+
+if(!resProfile.ok){
+alert("Please login first ❌");
+window.location.href="login.html";
+return;
+}
+
+const sure = confirm("Are you sure you want to delete this listing?");
+if(!sure) return;
+
+const res = await apiFetch(`/api/marketplace/items/${id}`,{method:"DELETE"});
+
+const msg = await res.text();
+
+alert(msg);
+
+if(res.ok) loadMarketplaceItems();
+
+}
+
+function applyFilters(){
+
+const t=document.getElementById("transaction").value;
+const c=document.getElementById("category").value;
+const cond=document.getElementById("condition").value;
+
+const filtered = allItems.filter(item=>{
+
+const okT=!t || item.transaction_type===t;
+const okC=!c || item.category===c;
+const okCond=!cond || item.item_condition===cond;
+
+return okT && okC && okCond;
+
+});
+
+renderItems(filtered);
+
+}
+
+function applySearch(){
+
+const q=(document.getElementById("searchInput").value || "").trim().toLowerCase();
+
+if(!q){
+renderItems(allItems);
+return;
+}
+
+const filtered=allItems.filter(item=>{
+const title=(item.title || "").toLowerCase();
+const isbn=(item.isbn || "").toLowerCase();
+return title.includes(q) || isbn.includes(q);
+});
+
+renderItems(filtered);
+
+}
+
+(async()=>{
+await loadCurrentUser();
+await loadMarketplaceItems();
+})();
+
+</script>
+<script src="lang.js"></script>
+</body>
+</html>

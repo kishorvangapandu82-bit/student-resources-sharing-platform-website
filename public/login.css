@@ -1,0 +1,181 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+header {
+    text-align: center;
+    padding: 30px 20px;
+    color: white;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+/* ===== LOGIN WRAPPER ===== */
+.login-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== CARD ===== */
+.login-card {
+    background: white;
+    width: 400px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.login-card h2 {
+    text-align: center;
+    color: #2e7d32;
+    margin-bottom: 15px;
+}
+
+/* ===== SECURITY NOTE ===== */
+.security-note {
+    font-size: 14px;
+    background: #e8f5e9;
+    padding: 10px;
+    border-left: 4px solid #2e7d32;
+    margin-bottom: 20px;
+}
+
+/* ===== FORM ===== */
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+form input:focus {
+    border-color: #2e7d32;
+    outline: none;
+    box-shadow: 0 0 5px rgba(46,125,50,0.3);
+}
+
+/* ===== BUTTONS ===== */
+.login-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #1b5e20;
+}
+
+/* REGISTER SECTION CENTER */
+.register-section{
+    text-align:center;
+    margin-top:10px;
+}
+
+/* REGISTER BUTTON STYLE */
+.register-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 18px;
+    background:#2e7d32;
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:8px;
+    transition:background 0.3s ease;
+}
+
+.register-btn:hover{
+    background:#256628;
+}
+/* ===== DIVIDER ===== */
+.divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.divider span {
+    background: white;
+    padding: 0 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #ccc;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 15px;
+    color: white;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 480px) {
+    .login-card {
+        width: 90%;
+    }
+}
+
+/* LOGIN CARD */
+.login-card{
+    background:#ffffff;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.login-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 28px rgba(0,0,0,0.18);
+}
+
+

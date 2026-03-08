@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>View Item | Eco Academic Exchange</title>
+
+<link rel="stylesheet" href="nav.css"/>
+<link rel="stylesheet" href="marketplace.css"/>
+
+<!-- ICON LIBRARY -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* =========================
+HEADER
+========================= */
+
+.top-banner{
+background:linear-gradient(135deg,#1b5e20,#2e7d32);
+color:white;
+text-align:center;
+padding:40px;
+font-size:20px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+nav{
+background:#010601;
+padding:14px 20px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:28px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+padding:8px 12px;
+border-radius:8px;
+display:flex;
+align-items:center;
+gap:6px;
+transition:.25s;
+}
+
+nav a:hover{
+background:#1b5e20;
+}
+
+/* profile */
+
+.profile-menu{
+margin-left:auto;
+position:relative;
+}
+
+.profile-btn{
+display:flex;
+align-items:center;
+gap:8px;
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.nav-photo{
+width:30px;
+height:30px;
+border-radius:50%;
+}
+
+/* =========================
+PAGE BACKGROUND
+========================= */
+
+body{
+background:linear-gradient(180deg,#f3fff5,#e8f5e9);
+font-family:Segoe UI, Arial;
+margin:0;
+}
+
+.details-wrap{
+max-width:1150px;
+margin:40px auto;
+padding:0 20px;
+}
+
+.details-grid{
+display:grid;
+grid-template-columns:1.2fr 1fr;
+gap:25px;
+}
+
+/* cards */
+
+.box{
+background:#ffffff;
+border-radius:18px;
+padding:22px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+border:1px solid #e8f5e9;
+transition:.3s;
+}
+
+.box:hover{
+transform:translateY(-6px);
+box-shadow:0 16px 40px rgba(0,0,0,.12);
+}
+
+/* title */
+
+#title{
+color:#1b5e20;
+font-size:26px;
+margin-bottom:8px;
+}
+
+/* gallery */
+
+.gallery img{
+width:100%;
+border-radius:14px;
+margin-bottom:12px;
+object-fit:cover;
+max-height:360px;
+transition:.35s;
+}
+
+.gallery img:hover{
+transform:scale(1.04);
+}
+
+/* headings */
+
+h3{
+color:#1b5e20;
+margin-top:12px;
+margin-bottom:10px;
+border-bottom:2px solid #e8f5e9;
+padding-bottom:6px;
+}
+
+/* buttons */
+
+.btn{
+padding:11px 16px;
+border-radius:10px;
+border:1px solid #2e7d32;
+background:#fff;
+cursor:pointer;
+font-weight:600;
+transition:.25s;
+}
+
+.btn:hover{
+background:#2e7d32;
+color:white;
+}
+
+.btn-primary{
+background:#2e7d32;
+color:#fff;
+border:none;
+}
+
+.btn-primary:hover{
+background:#1b5e20;
+}
+
+/* textarea */
+
+textarea{
+width:100%;
+border-radius:10px;
+border:1px solid #c8e6c9;
+padding:12px;
+background:#fafffb;
+}
+
+/* chat */
+
+.chat{
+height:270px;
+overflow:auto;
+border:1px solid #e0e0e0;
+border-radius:12px;
+padding:12px;
+background:#f8fff9;
+}
+
+.msg{
+margin:8px 0;
+padding:9px 13px;
+border-radius:14px;
+max-width:80%;
+font-size:14px;
+}
+
+.me{
+background:#c8f7d1;
+margin-left:auto;
+}
+
+.them{
+background:white;
+border:1px solid #e0e0e0;
+}
+
+.row{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.row input{
+flex:1;
+padding:11px;
+border-radius:10px;
+border:1px solid #c8e6c9;
+}
+
+@media (max-width:900px){
+
+.details-grid{
+grid-template-columns:1fr;
+}
+
+nav{
+gap:14px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-banner" data-i18n="view.banner">
+🌱 Eco Academic Exchange — Sustainable Student Marketplace
+</div>
+
+<nav>
+
+<a href="notifications.html">
+<i class="fa-solid fa-bell"></i>
+<span data-i18n="nav.notifications">Notifications</span>
+</a>
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span data-i18n="nav.home">Home</span>
+</a>
+
+<a href="marketplace.html">
+<i class="fa-solid fa-store"></i>
+<span data-i18n="nav.marketplace">Marketplace</span>
+</a>
+
+<a href="digital-share.html">
+<i class="fa-solid fa-share-nodes"></i>
+<span data-i18n="nav.digitalShare">Digital Share</span>
+</a>
+
+<a href="green-hub.html">
+<i class="fa-solid fa-leaf"></i>
+<span data-i18n="nav.greenHub">Green Hub</span>
+</a>
+
+<a id="navLoginLink" href="login.html">
+<i class="fa-solid fa-right-to-bracket"></i>
+<span data-i18n="nav.login">Login/Register</span>
+</a>
+
+<div id="profileMenu" class="profile-menu" style="display:none;">
+
+<button id="profileBtn" class="profile-btn">
+
+<img id="navPhoto" src="default-user.png" class="nav-photo" alt="User"/>
+
+<span id="navUserText" data-i18n="nav.profile">Profile</span>
+
+</button>
+
+<div id="profileDropdown" class="profile-dropdown">
+
+<a href="profile.html" data-i18n="nav.myProfile">My Profile</a>
+
+<a href="#" id="logoutLink" data-i18n="nav.logout">Logout</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="details-wrap">
+
+<div class="details-grid">
+
+<!-- LEFT -->
+
+<div class="box">
+
+<h2 id="title" data-i18n="view.loading">Loading...</h2>
+
+<div class="meta" id="meta"></div>
+
+<div class="gallery" id="gallery"></div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="box">
+
+<h3 data-i18n="view.details">Details</h3>
+
+<p><b data-i18n="view.category">Category</b>: <span id="cat">-</span></p>
+
+<p><b data-i18n="view.condition">Condition</b>: <span id="cond">-</span></p>
+
+<p><b data-i18n="view.isbn">ISBN</b>: <span id="isbn">-</span></p>
+
+<p><b data-i18n="view.type">Type</b>: <span id="tt">-</span></p>
+
+<p><b data-i18n="view.price">Price</b>: <span id="price">-</span></p>
+
+<p><b data-i18n="view.description">Description</b>:</p>
+
+<p id="desc">-</p>
+
+<hr/>
+
+<h3 data-i18n="view.sendRequest">Send Request</h3>
+
+<textarea id="reqMsg" rows="3"
+placeholder="Write a message to seller (optional)..."
+data-i18n="view.reqPlaceholder"
+data-i18n-attr="placeholder"></textarea>
+
+<div class="row">
+
+<button class="btn btn-primary" id="sendReqBtn" data-i18n="view.sendRequest">
+Send Buy Request
+</button>
+
+</div>
+
+<h3 data-i18n="view.checkout">Checkout</h3>
+
+<button class="btn btn-primary" id="checkoutBtn" data-i18n="view.checkout">
+Proceed to Checkout
+</button>
+
+<hr/>
+
+<h3 data-i18n="view.chat">Chat</h3>
+
+<div id="chatBox" class="chat"></div>
+
+<div class="row">
+
+<input id="chatInput" placeholder="Type message..."
+data-i18n="view.chatPlaceholder"
+data-i18n-attr="placeholder" />
+
+<button class="btn btn-primary" id="sendChatBtn" data-i18n="request.send">
+Send
+</button>
+
+</div>
+
+<div class="meta" data-i18n="view.chatNote">
+Chat is only between buyer and uploader.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="auth-ui.js"></script>
+
+<script>
+
+/* YOUR ORIGINAL JS - UNCHANGED */
+
+const qs = new URLSearchParams(location.search);
+const itemId = qs.get("id");
+
+let currentUserId = null;
+
+async function apiFetch(url, options={}) {
+return fetch(url,{
+credentials:"include",
+headers:{ "Content-Type":"application/json" },
+...options
+});
+}
+
+async function loadCurrentUser(){
+try{
+const r = await apiFetch("/api/profile");
+if(!r.ok) return;
+const d = await r.json();
+currentUserId = d.user?.id || null;
+}catch(e){}
+}
+
+async function loadItem(){
+
+const r = await fetch(`/api/marketplace/items/${itemId}`,{credentials:"include"});
+
+if(!r.ok){
+alert("Item not found ❌");
+location.href="marketplace.html";
+return;
+}
+
+const item = await r.json();
+
+document.getElementById("title").textContent=item.title||"Untitled";
+document.getElementById("cat").textContent=item.category||"-";
+document.getElementById("cond").textContent=item.item_condition||"-";
+document.getElementById("isbn").textContent=item.isbn||"-";
+document.getElementById("tt").textContent=item.transaction_type||"-";
+
+const priceText=item.transaction_type==="free"
+?"FREE"
+:`$${Number(item.price||0).toFixed(2)}`;
+
+document.getElementById("price").textContent=priceText;
+
+document.getElementById("desc").textContent=item.description||"-";
+
+document.getElementById("meta").textContent=
+`Listed on: ${new Date(item.created_at).toLocaleString()}`;
+
+const gallery=document.getElementById("gallery");
+gallery.innerHTML="";
+
+const images=[item.image1,item.image2,item.image3].filter(Boolean);
+
+if(images.length===0){
+gallery.innerHTML=`<img src="https://via.placeholder.com/900x450">`;
+return;
+}
+
+images.forEach(p=>{
+const img=document.createElement("img");
+img.src=`/uploads/${p}`;
+img.onerror=()=>img.src="https://via.placeholder.com/900x450";
+gallery.appendChild(img);
+});
+
+}
+
+async function ensureLogin(){
+
+const r=await apiFetch("/api/profile");
+
+if(!r.ok){
+alert("Please login first ❌");
+location.href="login.html";
+return false;
+}
+
+return true;
+
+}
+
+async function sendRequest(){
+
+const ok=await ensureLogin();
+if(!ok) return;
+
+const message=document.getElementById("reqMsg").value.trim();
+
+const r=await apiFetch(`/api/marketplace/items/${itemId}/request`,{
+method:"POST",
+body:JSON.stringify({message})
+});
+
+const msg=await r.text();
+alert(msg);
+
+}
+
+function renderChat(messages){
+
+const box=document.getElementById("chatBox");
+box.innerHTML="";
+
+messages.forEach(m=>{
+
+const div=document.createElement("div");
+
+div.className="msg "+(Number(m.sender_id)===Number(currentUserId)?"me":"them");
+
+div.textContent=m.body;
+
+box.appendChild(div);
+
+});
+
+box.scrollTop=box.scrollHeight;
+
+}
+
+async function loadChat(){
+
+const ok=await ensureLogin();
+if(!ok) return;
+
+const r=await fetch(`/api/marketplace/items/${itemId}/messages`,{credentials:"include"});
+
+if(!r.ok) return;
+
+const data=await r.json();
+
+renderChat(data.messages||[]);
+
+await apiFetch(`/api/marketplace/items/${itemId}/messages/read`,{
+method:"POST",
+body:"{}"
+});
+
+}
+
+async function sendChat(){
+
+const ok=await ensureLogin();
+if(!ok) return;
+
+const body=document.getElementById("chatInput").value.trim();
+
+if(!body) return;
+
+const r=await apiFetch(`/api/marketplace/items/${itemId}/messages`,{
+method:"POST",
+body:JSON.stringify({body})
+});
+
+const msg=await r.text();
+
+if(!r.ok){
+alert(msg);
+return;
+}
+
+document.getElementById("chatInput").value="";
+
+await loadChat();
+
+}
+
+document.getElementById("sendReqBtn").addEventListener("click",sendRequest);
+document.getElementById("sendChatBtn").addEventListener("click",sendChat);
+
+(async()=>{
+
+if(!itemId){
+location.href="marketplace.html";
+return;
+}
+
+await loadCurrentUser();
+await loadItem();
+await loadChat();
+
+setInterval(loadChat,4000);
+
+document.getElementById("checkoutBtn").addEventListener("click",()=>{
+window.location.href=`checkout.html?id=${itemId}`;
+});
+
+})();
+
+</script>
+<script src="lang.js"></script>
+</body>
+</html>

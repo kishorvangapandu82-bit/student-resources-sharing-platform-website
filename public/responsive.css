@@ -1,0 +1,91 @@
+/* responsive.css - Mobile-first responsive rules for the site */
+:root{
+  --space-sm:8px;
+  --space-md:16px;
+  --space-lg:24px;
+  --max-width:1100px;
+  --accent:#2b9348;
+  --muted:#666;
+}
+
+/* Base layout */
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:#222;
+  line-height:1.35;
+  padding:var(--space-md);
+  background: #fff;
+}
+
+/* Constrain central content on larger screens */
+main, .dashboard, .container{
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive nav */
+nav{
+  display:flex;
+  align-items:center;
+  gap:var(--space-md);
+  flex-wrap:wrap;
+  justify-content:center;
+  position:relative;
+  padding: var(--space-sm) 0;
+}
+nav a{ text-decoration:none; color:inherit; padding:6px 10px; border-radius:6px; }
+nav a.active{ background: rgba(43,147,72,0.08); }
+.lang-container{ margin-left:auto; }
+
+/* Hero header */
+.hero-header{ text-align:center; margin-bottom:var(--space-lg); }
+.hero-header h1{ margin:0 0 var(--space-sm) 0; font-size:1.25rem; }
+.hero-header p{ margin:0; color:var(--muted); font-size:0.95rem; }
+
+/* Dashboard layout - mobile stacks */
+.dashboard{ display:block; }
+.filter-panel{ margin-bottom:var(--space-md); }
+.filter-panel label, .filter-panel select, .filter-panel button{ display:block; width:100%; margin-bottom:var(--space-sm); }
+
+.resource-content{ }
+.resource-grid{ display:block; gap:var(--space-md); }
+.resource-card{ border:1px solid #eee; padding:var(--space-md); border-radius:8px; margin-bottom:var(--space-md); background:#fff; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
+.resource-card h3{ margin:0 0 var(--space-sm) 0; font-size:1rem; }
+.card-actions{ display:flex; gap:var(--space-sm); margin-top:var(--space-sm); flex-wrap:wrap; }
+.primary-btn, .download-btn{ background:var(--accent); color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; }
+.primary-btn[disabled]{ opacity:0.6 }
+
+/* Forms */
+form.upload-form input[type="text"], form.upload-form textarea, form.upload-form select, form.upload-form input[type="file"]{
+  width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; box-sizing:border-box; margin-bottom:var(--space-sm);
+}
+
+/* Footer */
+footer{ text-align:center; color:var(--muted); font-size:0.9rem; margin-top:var(--space-lg); }
+
+/* Desktop / larger screens */
+@media (min-width: 768px){
+  body{ padding:var(--space-lg); }
+  .hero-header h1{ font-size:1.6rem; }
+  .dashboard{ display:grid; grid-template-columns: 260px 1fr; gap:var(--space-lg); align-items:start; }
+  .filter-panel{ position:sticky; top:var(--space-lg); }
+  .resource-grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:var(--space-md); }
+  .resource-card{ margin:0; }
+  .card-actions{ justify-content:flex-end; }
+}
+
+@media (min-width: 1100px){
+  .resource-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+
+/* Small touch improvements */
+button, a{ -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+/* Small helper for centered pages like login */
+.centered-page{ display:flex; align-items:center; justify-content:center; min-height:60vh; padding:var(--space-lg); }
+
+/* Make tables and listings responsive */
+.listing-table{ width:100%; overflow:auto; }

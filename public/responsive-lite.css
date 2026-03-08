@@ -1,0 +1,33 @@
+/* responsive-lite.css - Minimal responsive layout only. Does NOT change fonts, colors or alignment. */
+
+/* Make images and media scale */
+img, video, svg { max-width: 100%; height: auto; }
+
+/* Stack dashboard on small screens */
+.dashboard { display:block; }
+.filter-panel { margin-bottom:16px; }
+
+/* Resource grid: single column on mobile, multi-column on larger screens */
+.resource-grid { display:block; }
+.resource-card { box-sizing: border-box; }
+
+@media (min-width: 720px) {
+  .dashboard { display:grid; grid-template-columns: 240px 1fr; gap:20px; }
+  .filter-panel { position:sticky; top:20px; }
+  .resource-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:18px; }
+}
+
+@media (min-width: 1100px) {
+  .resource-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Make form elements fill container but keep existing styling */
+form.upload-form input[type="text"], form.upload-form textarea, form.upload-form select {
+  width:100%; box-sizing:border-box;
+}
+
+/* Card actions flow nicely on small screens */
+.card-actions { display:flex; flex-wrap:wrap; gap:8px; }
+
+/* Keep nav layout as-is but allow wrap on small screens */
+nav { flex-wrap:wrap; }

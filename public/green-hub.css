@@ -1,0 +1,156 @@
+body{
+margin:0;
+font-family:Segoe UI, Arial;
+background:linear-gradient(135deg,#e6f2ea,#ffffff);
+color:#333;
+}
+
+/* HEADER */
+
+.hero-header{
+background:linear-gradient(135deg,#1b5e20,#2e7d32);
+color:white;
+text-align:center;
+padding:27px 10px;
+box-shadow:0 6px 20px rgba(0,0,0,.2);
+}
+
+.hero-header h1{
+margin:0;
+font-size:32px;
+}
+
+.hero-header p{
+margin-top:6px;
+opacity:.9;
+}
+
+/* NAVBAR */
+
+nav{
+background:#000;
+padding:13px;
+text-align:center;
+box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 22px;
+font-weight:600;
+padding:6px 10px;
+border-radius:8px;
+transition:.25s;
+}
+
+nav a:hover{
+background:#1b5e20;
+transform:translateY(-2px);
+}
+
+/* SECTIONS */
+
+section{
+padding:60px 20px;
+text-align:center;
+}
+
+/* SERVICES */
+
+.services{
+display:flex;
+justify-content:center;
+gap:35px;
+flex-wrap:wrap;
+}
+
+/* CARD */
+
+.service-card{
+background:white;
+padding:30px;
+width:300px;
+border-radius:18px;
+box-shadow:0 12px 35px rgba(0,0,0,.12);
+transition:.3s;
+border:1px solid #e2f1e7;
+}
+
+.service-card:hover{
+transform:translateY(-8px);
+box-shadow:0 20px 45px rgba(0,0,0,.18);
+}
+
+/* BUTTON */
+
+.btn{
+display:inline-block;
+margin-top:12px;
+padding:9px 16px;
+background:#1b5e20;
+color:white;
+text-decoration:none;
+border-radius:8px;
+transition:.25s;
+}
+
+.btn:hover{
+background:#2e7d32;
+transform:translateY(-2px);
+}
+
+/* IMPACT */
+
+.impact-stats{
+display:flex;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.stat{
+padding:20px;
+transition:.25s;
+}
+
+.stat:hover{
+transform:translateY(-5px);
+}
+
+.stat h3{
+color:#1b5e20;
+font-size:30px;
+}
+
+/* CTA */
+
+.cta{
+background:#2e7d32;
+color:white;
+}
+
+.cta-btn{
+display:inline-block;
+padding:10px 22px;
+background:white;
+color:#2e7d32;
+text-decoration:none;
+border-radius:8px;
+margin-top:14px;
+font-weight:600;
+transition:.25s;
+}
+
+.cta-btn:hover{
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+background:#1b5e20;
+color:white;
+text-align:center;
+padding:16px;
+}

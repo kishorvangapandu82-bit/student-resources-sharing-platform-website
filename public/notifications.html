@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Notifications | Eco Academic Exchange</title>
+
+<link rel="stylesheet" href="notifications.css">
+
+<!-- ICON LIBRARY -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="top-banner" data-i18n="notifications.banner">
+🌱 Eco-Academic Exchange — Sustainable Campus Resource Sharing Platform
+</div>
+
+<nav>
+
+<a href="notifications.html" class="active">
+<i class="fa-solid fa-bell"></i>
+<span data-i18n="nav.notifications">Notifications</span>
+</a>
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span data-i18n="nav.home">Home</span>
+</a>
+
+<a href="marketplace.html">
+<i class="fa-solid fa-store"></i>
+<span data-i18n="nav.marketplace">Marketplace</span>
+</a>
+
+<a href="digital-share.html">
+<i class="fa-solid fa-share-nodes"></i>
+<span data-i18n="nav.digitalShare">Digital Share</span>
+</a>
+
+<a href="green-hub.html">
+<i class="fa-solid fa-leaf"></i>
+<span data-i18n="nav.greenHub">Green Hub</span>
+</a>
+
+<a id="navLoginLink" href="login.html">
+<i class="fa-solid fa-right-to-bracket"></i>
+<span data-i18n="nav.login">Login/Register</span>
+</a>
+
+<div id="profileMenu" class="profile-menu" style="display:none;">
+
+<button id="profileBtn" class="profile-btn">
+
+<img id="navPhoto" src="default-user.png" class="nav-photo" alt="User"/>
+
+<span id="navUserText">
+<i class="fa-solid fa-user"></i>
+<span data-i18n="nav.profile">Profile</span>
+</span>
+
+</button>
+
+<div id="profileDropdown" class="profile-dropdown">
+
+<a href="profile.html">
+<i class="fa-solid fa-user"></i>
+<span data-i18n="nav.myProfile">My Profile</span>
+</a>
+
+<a href="#" id="logoutLink">
+<i class="fa-solid fa-right-from-bracket"></i>
+<span data-i18n="nav.logout">Logout</span>
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="wrap">
+
+<h2>
+<i class="fa-solid fa-inbox"></i>
+<span data-i18n="notifications.title">Requests Inbox</span>
+</h2>
+
+<div id="inbox"></div>
+
+</div>
+
+<script src="auth-ui.js"></script>
+
+<script>
+
+async function apiFetch(url, options={}) {
+  return fetch(url, { credentials:"include", ...options });
+}
+
+async function ensureLogin(){
+  const r = await apiFetch("/api/profile");
+  if(!r.ok){
+    alert("Please login first ❌");
+    location.href="login.html";
+    return false;
+  }
+  return true;
+}
+
+function openChat(itemId){
+  location.href = `view-item.html?id=${itemId}`;
+}
+
+async function loadInbox(){
+
+  const ok = await ensureLogin();
+  if(!ok) return;
+
+  const r = await apiFetch("/api/marketplace/requests/inbox");
+
+  if(!r.ok){
+    document.getElementById("inbox").innerHTML = "<p>Could not load requests.</p>";
+    return;
+  }
+
+  const list = await r.json();
+  const box = document.getElementById("inbox");
+  box.innerHTML = "";
+
+  if(!list.length){
+    box.innerHTML = "<p>No requests yet.</p>";
+    return;
+  }
+
+  list.forEach(x => {
+
+    const div = document.createElement("div");
+
+    div.className = "card";
+
+    div.innerHTML = `
+      <b>${x.title}</b>
+      <div class="meta">
+        Buyer: ${x.buyer_name} | Status: ${x.status}
+      </div>
+      <p>${x.message || ""}</p>
+      <button class="btn">
+      <i class="fa-solid fa-comments"></i> Open Chat
+      </button>
+    `;
+
+    div.querySelector("button")
+    .addEventListener("click", () => openChat(x.item_id));
+
+    box.appendChild(div);
+
+  });
+
+}
+
+loadInbox();
+
+</script>
+<script src="lang.js"></script>
+</body>
+</html>
